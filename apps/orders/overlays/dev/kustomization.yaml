@@ -7,6 +7,9 @@ resources:
 - hooks/preflight-job.yaml
 - hooks/report-job.yaml
 - hooks/syncfail-job.yaml
+- migrations.yaml
+- hooks/migrate-job.yaml
+- hooks/smoke-job.yaml
 patches:
 - patch: |-
     - op: replace

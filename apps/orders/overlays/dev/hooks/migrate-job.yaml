@@ -1,0 +1,37 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: orders-migrate
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: postgres:17-alpine
+          command: ["psql", "-v", "ON_ERROR_STOP=1", "-f", "/migrations/001_orders.sql"]
+          env:
+            - name: PGHOST
+              value: orders-postgres
+            - name: PGDATABASE
+              value: orders
+            - name: PGUSER
+              value: orders
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: orders-postgres
+                  key: password
+          volumeMounts:
+            - name: migrations
+              mountPath: /migrations
+      volumes:
+        - name: migrations
+          configMap:
+            name: orders-migrations

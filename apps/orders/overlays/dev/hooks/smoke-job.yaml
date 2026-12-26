@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: orders-smoke
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 60
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke
+          image: curlimages/curl:8.11.1
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              curl -fsS --max-time 5 -o /dev/null http://orders-api/readyz
+              curl -fsS --max-time 5 http://orders-api/version; echo
+              curl -fsS --max-time 5 -o /dev/null http://orders-frontend/
+              echo "smoke test passed: the API and the frontend answer"
