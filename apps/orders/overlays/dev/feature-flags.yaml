@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: feature-flags
+  labels:
+    app.kubernetes.io/part-of: orders
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+data:
+  ORDERS_BANNER: "Sync waves are on"
+  ORDERS_EXPORT_ENABLED: "false"
