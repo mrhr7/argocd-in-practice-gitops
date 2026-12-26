@@ -35,4 +35,4 @@ spec:
       duration: 1h
       applications:
         - orders-dev
-      manualSync: false
+      manualSync: true
