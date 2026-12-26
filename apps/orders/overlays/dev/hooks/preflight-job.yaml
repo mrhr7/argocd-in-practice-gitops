@@ -17,7 +17,7 @@ spec:
             - sh
             - -c
             - |
-              curl -fsS --max-time 5 -o /dev/null http://orders-api/healthz
+              curl -fsS --max-time 5 -o /dev/null http://orders-api/healthcheck
               rc=$?
               if [ "$rc" = 6 ]; then
                 echo "first install: no running version to check"; exit 0

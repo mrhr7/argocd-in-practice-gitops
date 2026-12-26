@@ -8,4 +8,4 @@ metadata:
     argocd.argoproj.io/sync-wave: "-2"
 data:
   ORDERS_BANNER: "Hooks are on"
-  ORDERS_EXPORT_ENABLED: "false"
+  ORDERS_EXPORT_ENABLED: "true"
