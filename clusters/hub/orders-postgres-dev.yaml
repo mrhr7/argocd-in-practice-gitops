@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-postgres-dev
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  sources:
+    - repoURL: https://cloudpirates-io.github.io/helm-charts
+      chart: postgres
+      targetRevision: 0.24.2
+      helm:
+        releaseName: orders-postgres
+        valueFiles:
+          - $values/apps/orders/values/postgres-dev.yaml
+    - repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: orders-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,21 @@
+# Our values for the upstream Postgres chart, dev environment.
+# The chart and its version are chosen in clusters/hub/orders-postgres-dev.yaml.
+auth:
+  username: orders        # the user of the orders platform
+  database: orders
+  existingSecret: orders-postgres   # created in the cluster, never committed; Section 8 brings secrets into Git
+  secretKeys:
+    adminPasswordKey: password
+
+persistence:
+  enabled: false          # dev data is disposable; the migration Job rebuilds the schema
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+commonLabels:
+  app.kubernetes.io/part-of: orders
