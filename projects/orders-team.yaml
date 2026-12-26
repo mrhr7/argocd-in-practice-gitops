@@ -22,3 +22,17 @@ spec:
       kind: NetworkPolicy
   orphanedResources:
     warn: true
+  syncWindows:
+    - kind: deny
+      schedule: "0 17 * * 5"
+      duration: 63h
+      timeZone: Europe/Prague
+      applications:
+        - orders-prod
+      manualSync: true
+    - kind: deny
+      schedule: "* * * * *"
+      duration: 1h
+      applications:
+        - orders-dev
+      manualSync: false
