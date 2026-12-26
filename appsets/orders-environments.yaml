@@ -18,6 +18,8 @@ spec:
               revision: main
               directories:
                 - path: apps/orders/overlays/*
+                - path: apps/orders/overlays/qa
+                  exclude: true
   template:
     metadata:
       name: 'orders-{{.path.basename}}'
