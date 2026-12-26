@@ -4,9 +4,6 @@ namespace: orders-dev
 resources:
 - ../../base
 - feature-flags.yaml
-- hooks/preflight-job.yaml
-- hooks/report-job.yaml
-- hooks/syncfail-job.yaml
 patches:
 - patch: |-
     - op: replace
