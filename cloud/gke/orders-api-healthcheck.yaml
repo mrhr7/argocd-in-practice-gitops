@@ -14,4 +14,4 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: orders-api
+    name: orders-backend
