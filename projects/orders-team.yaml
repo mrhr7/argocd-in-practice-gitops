@@ -30,9 +30,3 @@ spec:
       applications:
         - orders-prod
       manualSync: true
-    - kind: deny
-      schedule: "* * * * *"
-      duration: 1h
-      applications:
-        - orders-dev
-      manualSync: true
