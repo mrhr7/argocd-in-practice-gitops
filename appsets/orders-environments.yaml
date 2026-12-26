@@ -21,7 +21,7 @@ spec:
       labels:
         team: orders
         environment: '{{.path.basename}}'
-        cluster: '{{.name}}'
+        cluster: '{{.clusterName}}'
     spec:
       project: default
       source:
