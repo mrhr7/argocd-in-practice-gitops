@@ -29,7 +29,7 @@ spec:
         environment: '{{.path.basename}}'
         cluster: '{{.name}}'
     spec:
-      project: default
+      project: orders-team
       source:
         repoURL: https://github.com/DevOps-in-Practice/argocd-in-practice-gitops.git
         targetRevision: main
